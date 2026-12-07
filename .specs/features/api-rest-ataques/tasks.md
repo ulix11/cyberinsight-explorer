@@ -329,9 +329,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `RelatorioServiceTest` (H2) comprova estado inicial `PENDENTE`, transição até `CONCLUIDO` sem incluir excluídos logicamente, falha gravada como `ERRO`, `PrimeiraEtapaNaoRealizadaException` se tabela sem registros e geração de CSV
-- [ ] Gate check passes: `mvn -B -q test -Dtest=RelatorioServiceTest`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] `RelatorioServiceTest` (H2) comprova estado inicial `PENDENTE`, transição até `CONCLUIDO` sem incluir excluídos logicamente, falha gravada como `ERRO`, `PrimeiraEtapaNaoRealizadaException` se tabela sem registros e geração de CSV
+- [x] Gate check passes: `mvn -B -q test -Dtest=RelatorioServiceTest`
+- [x] Test count: 5 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
