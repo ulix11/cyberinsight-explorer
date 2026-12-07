@@ -392,9 +392,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `WebPageTest` (MockMvc) verifica `GET /` e `GET /index.html` retornando HTTP `200` (`text/html`) contendo os controles de login, filtros, paginação, estatísticas, CRUD, idioma e relatório assíncrono
-- [ ] Gate check passes: `mvn -B -q test -Dtest=WebPageTest`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `WebPageTest` (MockMvc) verifica `GET /` e `GET /index.html` retornando HTTP `200` (`text/html`) contendo os controles de login, filtros, paginação, estatísticas, CRUD, idioma e relatório assíncrono
+- [x] Gate check passes: `mvn -B -q test -Dtest=WebPageTest`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
