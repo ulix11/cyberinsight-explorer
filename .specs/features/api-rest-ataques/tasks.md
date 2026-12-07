@@ -161,9 +161,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `HashAtaqueTest` confirma determinismo, distinção `("ab","c")` vs `("a","bc")` e igualdade exata com o hash gerado pelo Projeto 1 no 1º registro de referência
-- [ ] Gate check passes: `mvn -B -q test -Dtest=HashAtaqueTest`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] `HashAtaqueTest` confirma determinismo, distinção `("ab","c")` vs `("a","bc")` e igualdade exata com o hash gerado pelo Projeto 1 no 1º registro de referência
+- [x] Gate check passes: `mvn -B -q test -Dtest=HashAtaqueTest`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
