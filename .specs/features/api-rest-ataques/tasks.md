@@ -308,9 +308,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `SecurityConfigTest` (MockMvc) comprova: sem credenciais em `/api/ataques` -> `401` JSON; `USER` em `GET /api/ataques` e `/api/relatorios` -> autorizado; `USER` em `POST`/`PUT`/`DELETE /api/ataques` -> `403` JSON; `ADMIN` em escrita -> autorizado; `/index.html` e `/v3/api-docs` acessíveis sem login
-- [ ] Gate check passes: `mvn -B -q test -Dtest=SecurityConfigTest`
-- [ ] Test count: 6 tests pass (no silent deletions)
+- [x] `SecurityConfigTest` (MockMvc) comprova: sem credenciais em `/api/ataques` -> `401` JSON; `USER` em `GET /api/ataques` e `/api/relatorios` -> autorizado; `USER` em `POST`/`PUT`/`DELETE /api/ataques` -> `403` JSON; `ADMIN` em escrita -> autorizado; `/index.html` e `/v3/api-docs` acessíveis sem login
+- [x] Gate check passes: `mvn -B -q test -Dtest=SecurityConfigTest`
+- [x] Test count: 6 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
