@@ -182,9 +182,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `ValidadorAtaqueTest` valida registro válido (inclusive textos vazios) e rejeita timestamp inválido, IP inválido, portas `<0` ou `>65535`, `packetLength < 0`, `anomalyScores` negativo/`NaN`/`Infinity` e campos tipados ausentes
-- [ ] Gate check passes: `mvn -B -q test -Dtest=ValidadorAtaqueTest`
-- [ ] Test count: 8 tests pass (no silent deletions)
+- [x] `ValidadorAtaqueTest` valida registro válido (inclusive textos vazios) e rejeita timestamp inválido, IP inválido, portas `<0` ou `>65535`, `packetLength < 0`, `anomalyScores` negativo/`NaN`/`Infinity` e campos tipados ausentes
+- [x] Gate check passes: `mvn -B -q test -Dtest=ValidadorAtaqueTest`
+- [x] Test count: 8 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
