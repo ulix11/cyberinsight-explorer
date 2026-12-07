@@ -458,6 +458,11 @@
             ? await resp.json()
             : await resp.text();
         if (!resp.ok) {
+            if (resp.status === 401) {
+                state.authHeader = null;
+                state.username = null;
+                $("auth-status").textContent = t("disconnected");
+            }
             const msg = payload && payload.mensagem
                 ? `${resp.status} - ${payload.mensagem}${payload.detalhes && payload.detalhes.length ? " (" + payload.detalhes.join("; ") + ")" : ""}`
                 : `HTTP ${resp.status}`;
@@ -534,8 +539,10 @@
                 `Page ${pageData.number + 1} / ${Math.max(1, pageData.totalPages)} (total: ${pageData.totalElements})`;
             $("btn-prev-page").disabled = state.page <= 0;
             $("btn-next-page").disabled = state.page + 1 >= pageData.totalPages;
+            return true;
         } catch (err) {
             showBanner("error", err.message);
+            return false;
         }
     }
 
@@ -566,8 +573,10 @@
         $("edit-id").value = record.id;
         $("crud-mode-badge").textContent = `PUT #${record.id}`;
         for (const el of form.elements) {
-            if (el.name && record[el.name] !== undefined && record[el.name] !== null) {
-                el.value = record[el.name];
+            if (el.name) {
+                el.value = (record[el.name] !== undefined && record[el.name] !== null)
+                    ? record[el.name]
+                    : "";
             }
         }
     }
@@ -591,12 +600,16 @@
         e.preventDefault();
         const user = $("auth-user").value.trim();
         const pass = $("auth-pass").value;
-        state.username = user;
         state.authHeader = "Basic " + btoa(`${user}:${pass}`);
-        $("auth-status").textContent = `${t("connectedAs")}: ${user}`;
         state.page = 0;
-        await loadAttacks();
-        await loadStats();
+        const ok = await loadAttacks();
+        if (state.authHeader) {
+            state.username = user;
+            $("auth-status").textContent = `${t("connectedAs")}: ${user}`;
+            if (ok) {
+                await loadStats();
+            }
+        }
     });
 
     $("btn-logout").addEventListener("click", () => {
