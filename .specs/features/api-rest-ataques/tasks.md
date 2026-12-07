@@ -350,9 +350,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `RelatorioControllerTest` (MockMvc + H2) valida `POST /api/relatorios` -> `202`, `POST` sem dados da 1ª etapa -> `500`, `GET /{jobId}` até `CONCLUIDO`, `GET /{jobId}` desconhecido -> `404` e download `/csv`
-- [ ] Gate check passes: `mvn -B -q test -Dtest=RelatorioControllerTest`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] `RelatorioControllerTest` (MockMvc + H2) valida `POST /api/relatorios` -> `202`, `POST` sem dados da 1ª etapa -> `500`, `GET /{jobId}` até `CONCLUIDO`, `GET /{jobId}` desconhecido -> `404` e download `/csv`
+- [x] Gate check passes: `mvn -B -q test -Dtest=RelatorioControllerTest`
+- [x] Test count: 5 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
