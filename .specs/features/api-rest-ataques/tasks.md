@@ -140,9 +140,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `AtaqueCiberneticoRepositoryTest` (H2) valida contagem física incluindo excluídos, ocultação de `deletedAt != null`, `existsByHash` e agrupamento SQL por `attackType` apenas de ativos
-- [ ] Gate check passes: `mvn -B -q test -Dtest=AtaqueCiberneticoRepositoryTest`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `AtaqueCiberneticoRepositoryTest` (H2) valida contagem física incluindo excluídos, ocultação de `deletedAt != null`, `existsByHash` e agrupamento SQL por `attackType` apenas de ativos
+- [x] Gate check passes: `mvn -B -q test -Dtest=AtaqueCiberneticoRepositoryTest`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
