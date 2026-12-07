@@ -98,9 +98,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `application.properties` de runtime aponta para o PostgreSQL do Projeto 1 e `src/test/resources/application.properties` configura H2 em memória
-- [ ] `CyberinsightExplorerApplicationTests#contextLoads` passa em H2
-- [ ] Gate check passes: `mvn -B -q clean package`
+- [x] `application.properties` de runtime aponta para o PostgreSQL do Projeto 1 e `src/test/resources/application.properties` configura H2 em memória
+- [x] `CyberinsightExplorerApplicationTests#contextLoads` passa em H2
+- [x] Gate check passes: `mvn -B -q clean package`
 
 **Tests**: none
 **Gate**: build
