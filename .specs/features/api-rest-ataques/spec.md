@@ -171,21 +171,21 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Item Projeto 02 (`.devtemp/Descricao_Projeto02.md`) | Story | Critérios (AC) | Phase | Status |
 | -------------- | ---------------------------------------------------- | ----- | -------------- | ----- | ------ |
-| API-01 | 01 - Aplicação que responda a requisição HTTP | P1: API REST com CRUD e exclusão lógica | P1.1 AC 1 | Tasks (T11) | In Tasks |
-| API-02 | 02 - Conectar API ao banco e retornar registro real em JSON | P1: API REST com CRUD e exclusão lógica | P1.1 AC 1, AC 2 | Tasks (T2, T3, T10, T11) | In Tasks |
-| CRUD-01 | 03 - Operações CRUD | P1: API REST com CRUD e exclusão lógica | P1.1 AC 2, AC 3, AC 4, AC 5, AC 6 | Tasks (T4, T5, T6, T10, T11) | In Tasks |
-| CRUD-02 | 03 - Exclusão lógica | P1: API REST com CRUD e exclusão lógica | P1.1 AC 7, AC 8 | Tasks (T3, T4, T9, T10, T11, T13) | In Tasks |
-| FILT-01 | 04 - Consultas com filtros combinados | P1: Filtros, paginação e estatísticas | P1.2 AC 1, AC 2 | Tasks (T9, T10, T11) | In Tasks |
-| PAG-01 | 05 - Paginação (`Pageable`) | P1: Filtros, paginação e estatísticas | P1.2 AC 3 | Tasks (T10, T11) | In Tasks |
-| EST-01 | 05 - Estatísticas por tipo de ataque | P1: Filtros, paginação e estatísticas | P1.2 AC 4 | Tasks (T4, T10, T11) | In Tasks |
-| SEC-01 | 06 - Autenticação e autorização básica (Spring Security) | P1: Segurança, erros e integração | P1.3 AC 1, AC 2, AC 3 | Tasks (T12) | In Tasks |
-| ERR-01 | 07 - Tratar erros com códigos HTTP adequados | P1: API REST / Filtros / Segurança / Relatórios | P1.1 AC 3, AC 9; P1.2 AC 2; P1.3 AC 4, AC 6; P2.1 AC 3 | Tasks (T6, T7, T8, T11, T12, T14) | In Tasks |
-| REL-01 | 08 - Relatórios assíncronos (`Threads`, `CompletableFuture`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 1, AC 2, AC 3 | Tasks (T13, T14) | In Tasks |
-| I18N-01 | 09 - Internacionalizar mensagens (`Java i18n`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 4 | Tasks (T7, T12, T16) | In Tasks |
-| WEB-01 | 09 - Página Web consumindo a API (`HTML`, `JavaScript`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 5 | Tasks (T16) | In Tasks |
-| DOC-01 | 10 - Documentar com OpenAPI | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 6 | Tasks (T1, T15) | In Tasks |
-| DOC-02 | 10 - Testar e documentar execução | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 7 | Tasks (T1, T17) | In Tasks |
-| INT-01 | 10 + Objetivo 5 - Integrar e demonstrar os dois projetos | P1: API / Segurança e integração; P2: Entrega | P1.1 AC 4, AC 5; P1.3 AC 5, AC 6; P2.1 AC 7 | Tasks (T2, T3, T4, T5, T6, T8, T10, T13, T14, T17) | In Tasks |
+| API-01 | 01 - Aplicação que responda a requisição HTTP | P1: API REST com CRUD e exclusão lógica | P1.1 AC 1 | Tasks (T11) | Done |
+| API-02 | 02 - Conectar API ao banco e retornar registro real em JSON | P1: API REST com CRUD e exclusão lógica | P1.1 AC 1, AC 2 | Tasks (T2, T3, T10, T11) | Done |
+| CRUD-01 | 03 - Operações CRUD | P1: API REST com CRUD e exclusão lógica | P1.1 AC 2, AC 3, AC 4, AC 5, AC 6 | Tasks (T4, T5, T6, T10, T11) | Done |
+| CRUD-02 | 03 - Exclusão lógica | P1: API REST com CRUD e exclusão lógica | P1.1 AC 7, AC 8 | Tasks (T3, T4, T9, T10, T11, T13) | Done |
+| FILT-01 | 04 - Consultas com filtros combinados | P1: Filtros, paginação e estatísticas | P1.2 AC 1, AC 2 | Tasks (T9, T10, T11) | Done |
+| PAG-01 | 05 - Paginação (`Pageable`) | P1: Filtros, paginação e estatísticas | P1.2 AC 3 | Tasks (T10, T11) | Done |
+| EST-01 | 05 - Estatísticas por tipo de ataque | P1: Filtros, paginação e estatísticas | P1.2 AC 4 | Tasks (T4, T10, T11) | Done |
+| SEC-01 | 06 - Autenticação e autorização básica (Spring Security) | P1: Segurança, erros e integração | P1.3 AC 1, AC 2, AC 3 | Tasks (T12) | Done |
+| ERR-01 | 07 - Tratar erros com códigos HTTP adequados | P1: API REST / Filtros / Segurança / Relatórios | P1.1 AC 3, AC 9; P1.2 AC 2; P1.3 AC 4, AC 6; P2.1 AC 3 | Tasks (T6, T7, T8, T11, T12, T14) | Done |
+| REL-01 | 08 - Relatórios assíncronos (`Threads`, `CompletableFuture`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 1, AC 2, AC 3 | Tasks (T13, T14) | Done |
+| I18N-01 | 09 - Internacionalizar mensagens (`Java i18n`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 4 | Tasks (T7, T12, T16) | Done |
+| WEB-01 | 09 - Página Web consumindo a API (`HTML`, `JavaScript`) | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 5 | Tasks (T16) | Done |
+| DOC-01 | 10 - Documentar com OpenAPI | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 6 | Tasks (T1, T15) | Done |
+| DOC-02 | 10 - Testar e documentar execução | P2: Relatórios, i18n, Web e OpenAPI | P2.1 AC 7 | Tasks (T1, T17) | Done |
+| INT-01 | 10 + Objetivo 5 - Integrar e demonstrar os dois projetos | P1: API / Segurança e integração; P2: Entrega | P1.1 AC 4, AC 5; P1.3 AC 5, AC 6; P2.1 AC 7 | Tasks (T2, T3, T4, T5, T6, T8, T10, T13, T14, T17) | Done |
 
 **Coverage:** 15 total, 15 mapped to tasks, 0 unmapped
 

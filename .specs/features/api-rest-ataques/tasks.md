@@ -413,8 +413,8 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `README.md` documenta integração passo a passo entre Projeto 1 e Projeto 2, `mvn test`, `/swagger-ui.html`, credenciais e comportamento sem a 1ª etapa
-- [ ] Gate check passes: `mvn -B -q clean package`
+- [x] `README.md` documenta integração passo a passo entre Projeto 1 e Projeto 2, `mvn test`, `/swagger-ui.html`, credenciais e comportamento sem a 1ª etapa
+- [x] Gate check passes: `mvn -B -q clean package`
 
 **Tests**: none
 **Gate**: build
