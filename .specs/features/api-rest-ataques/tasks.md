@@ -203,9 +203,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `I18nConfigTest` confirma resolução de mensagens em `pt-BR` (padrão) e `en` para a mesma chave de erro (inclusive mensagem da 1ª etapa não realizada)
-- [ ] Gate check passes: `mvn -B -q test -Dtest=I18nConfigTest`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] `I18nConfigTest` confirma resolução de mensagens em `pt-BR` (padrão) e `en` para a mesma chave de erro (inclusive mensagem da 1ª etapa não realizada)
+- [x] Gate check passes: `mvn -B -q test -Dtest=I18nConfigTest`
+- [x] Test count: 3 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
