@@ -371,9 +371,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `OpenApiConfigTest` (MockMvc) verifica `GET /v3/api-docs` retornando HTTP `200` com paths `/api/ataques`, `/api/ataques/estatisticas`, `/api/relatorios` e esquema `basicAuth`
-- [ ] Gate check passes: `mvn -B -q test -Dtest=OpenApiConfigTest`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `OpenApiConfigTest` (MockMvc) verifica `GET /v3/api-docs` retornando HTTP `200` com paths `/api/ataques`, `/api/ataques/estatisticas`, `/api/relatorios` e esquema `basicAuth`
+- [x] Gate check passes: `mvn -B -q test -Dtest=OpenApiConfigTest`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
