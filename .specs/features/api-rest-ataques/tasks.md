@@ -245,9 +245,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `AtaqueSpecificationTest` (H2) comprova combinação simultânea de múltiplos filtros, retorno de todos os ativos quando sem filtros e exclusão de registros com `deletedAt != null`
-- [ ] Gate check passes: `mvn -B -q test -Dtest=AtaqueSpecificationTest`
-- [ ] Test count: 4 tests pass (no silent deletions)
+- [x] `AtaqueSpecificationTest` (H2) comprova combinação simultânea de múltiplos filtros, retorno de todos os ativos quando sem filtros e exclusão de registros com `deletedAt != null`
+- [x] Gate check passes: `mvn -B -q test -Dtest=AtaqueSpecificationTest`
+- [x] Test count: 4 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
