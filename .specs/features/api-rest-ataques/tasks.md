@@ -119,9 +119,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `AtaqueCiberneticoTest` (H2) valida 28 atributos persistentes (27 do Projeto 1 + `deletedAt` anulável), `TEXT` em `payloadData`/`deviceInformation` e persistência sem truncamento
-- [ ] Gate check passes: `mvn -B -q test -Dtest=AtaqueCiberneticoTest`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] `AtaqueCiberneticoTest` (H2) valida 28 atributos persistentes (27 do Projeto 1 + `deletedAt` anulável), `TEXT` em `payloadData`/`deviceInformation` e persistência sem truncamento
+- [x] Gate check passes: `mvn -B -q test -Dtest=AtaqueCiberneticoTest`
+- [x] Test count: 2 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
