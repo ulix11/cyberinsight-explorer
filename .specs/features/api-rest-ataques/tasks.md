@@ -287,9 +287,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `AtaqueControllerTest` (MockMvc + H2) valida todos os endpoints, HTTP `500` quando tabela sem registros da 1ª etapa, HTTP `200`/`201`/`204`/`400`/`404`/`409`, paginação (`content`, `totalElements`, `totalPages`, `number`, `size`), filtros combinados e estatísticas
-- [ ] Gate check passes: `mvn -B -q test -Dtest=AtaqueControllerTest`
-- [ ] Test count: 10 tests pass (no silent deletions)
+- [x] `AtaqueControllerTest` (MockMvc + H2) valida todos os endpoints, HTTP `500` quando tabela sem registros da 1ª etapa, HTTP `200`/`201`/`204`/`400`/`404`/`409`, paginação (`content`, `totalElements`, `totalPages`, `number`, `size`), filtros combinados e estatísticas
+- [x] Gate check passes: `mvn -B -q test -Dtest=AtaqueControllerTest`
+- [x] Test count: 10 tests pass (no silent deletions)
 
 **Tests**: integration
 **Gate**: full
