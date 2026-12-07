@@ -224,9 +224,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `GlobalExceptionHandlerTest` valida payload `ErroApiDto` e status `400`, `404`, `409`, `500` (inclusive 1ª etapa não realizada sem vazar stack trace) e `503` (falha de banco) em `pt-BR` e `en`
-- [ ] Gate check passes: `mvn -B -q test -Dtest=GlobalExceptionHandlerTest`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] `GlobalExceptionHandlerTest` valida payload `ErroApiDto` e status `400`, `404`, `409`, `500` (inclusive 1ª etapa não realizada sem vazar stack trace) e `503` (falha de banco) em `pt-BR` e `en`
+- [x] Gate check passes: `mvn -B -q test -Dtest=GlobalExceptionHandlerTest`
+- [x] Test count: 5 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
