@@ -78,8 +78,8 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Dependências resolvidas e projeto compila em Java 25 / Spring Boot `4.2.0`
-- [ ] Gate check passes: `mvn -B -q test-compile`
+- [x] Dependências resolvidas e projeto compila em Java 25 / Spring Boot `4.2.0`
+- [x] Gate check passes: `mvn -B -q test-compile`
 
 **Tests**: none
 **Gate**: build
