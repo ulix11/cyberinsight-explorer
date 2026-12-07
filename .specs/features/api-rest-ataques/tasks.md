@@ -266,9 +266,9 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `AtaqueServiceTest` cobre: erro `PrimeiraEtapaNaoRealizadaException` quando físico = 0; lista vazia quando físico > 0 e todos excluídos; `POST` com hash e `409` duplicado; `PUT` atualizando hash; `DELETE` preenchendo `deletedAt`; rejeição de `size`/`page`/intervalos inválidos; estatísticas
-- [ ] Gate check passes: `mvn -B -q test -Dtest=AtaqueServiceTest`
-- [ ] Test count: 8 tests pass (no silent deletions)
+- [x] `AtaqueServiceTest` cobre: erro `PrimeiraEtapaNaoRealizadaException` quando físico = 0; lista vazia quando físico > 0 e todos excluídos; `POST` com hash e `409` duplicado; `PUT` atualizando hash; `DELETE` preenchendo `deletedAt`; rejeição de `size`/`page`/intervalos inválidos; estatísticas
+- [x] Gate check passes: `mvn -B -q test -Dtest=AtaqueServiceTest`
+- [x] Test count: 8 tests pass (no silent deletions)
 
 **Tests**: unit
 **Gate**: quick
