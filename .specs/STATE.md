@@ -21,10 +21,10 @@
 ## Handoff
 
 - **Feature**: `api-rest-ataques` (`.specs/features/api-rest-ataques/`)
-- **Phase / Task**: Tasks (pré-execução — aguardando aprovação do usuário para `design.md` e `tasks.md`)
-- **Completed**: `spec.md` aprovada (`2026-12-07`), `context.md` da feature fechado, `design.md` e `tasks.md` elaborados e validados pelos gates determinísticos
-- **In-progress** (file:line): `.specs/features/api-rest-ataques/tasks.md` - aguardando aprovação humana antes do Execute
-- **Next step**: Após aprovação explícita do usuário para `design.md` e `tasks.md`, iniciar Execute (`T1`) seguindo `validate_tasks.py api-rest-ataques --execute`
-- **Blockers**: Aprovação do usuário para o plano de design e tarefas (`tasks.md`)
-- **Uncommitted files**: `.specs/STATE.md`, `.specs/features/api-rest-ataques/spec.md`, `.specs/features/api-rest-ataques/context.md`, `.specs/features/api-rest-ataques/design.md`, `.specs/features/api-rest-ataques/tasks.md`, `context.md`
+- **Phase / Task**: Feature implementation and proof verification complete; manual UI walk pending
+- **Completed**: Tasks `T1`-`T17`; verifier findings closed in `5ab7d48`, `c42c514`, and `266a48f`; `check_proofs.py` reports 24 pass, 0 fail at `418b155`; `validate_verification.py` exits 0
+- **In-progress** (file:line): none
+- **Next step**: Walk the Web UI in a browser through sign-in, filters/pagination, statistics, CRUD, language switching, and async report polling; record the result in `tasks.md` `**Walked:**`
+- **Blockers**: No browser or browser automation tool is available in this environment; the UI walk needs a user-operated browser
+- **Uncommitted files**: `.specs/STATE.md`, `.specs/features/api-rest-ataques/proofs.md`
 - **Branch**: `main`
