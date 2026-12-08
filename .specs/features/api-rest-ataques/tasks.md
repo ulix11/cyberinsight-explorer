@@ -435,7 +435,7 @@ Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#buscaAtaqueAtivoPorId`
 Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#retorna404ParaInexistenteOuExcluido`
 
 **C4** - `POST /api/ataques` por `ADMIN` valida campos, gera `hash` SHA-256 `\u001f` igual ao Projeto 1 e retorna HTTP `201` com `Location` (CRUD-01, AC 4; INT-01, AC 4)
-Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#criaAtaqueComHashCompativel`
+Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#criaAtaqueComHashCompativel,SecurityConfigTest#adminCriaAtaqueComHashSha256Compativel`
 
 **C5** - `POST /api/ataques` com `hash` já existente retorna HTTP `409` sem duplicar linha (CRUD-01, AC 5; INT-01, AC 5)
 Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#rejeitaHashDuplicadoCom409`
@@ -447,13 +447,13 @@ Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#atualizaAtaqueERecalculaHash`
 Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#excluiLogicamenteSemRemoverDoBanco`
 
 **C8** - Registros excluídos logicamente ficam ocultos em listagens, `GET /{id}`, estatísticas e relatórios assíncronos (CRUD-02, AC 8)
-Proof: `mvn -B -q test -Dtest=AtaqueServiceTest#ocultaRegistrosExcluidosLogicamente`
+Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#ocultaRegistrosExcluidosEmTodosOsFluxos`
 
 **C9** - `POST`/`PUT` com campo tipado inválido ou negativo retorna HTTP `400` localizado (ERR-01, AC 9)
 Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#retorna400QuandoPayloadInvalido`
 
 **C10** - `GET /api/ataques` combina os filtros opcionais simultaneamente sobre ativos (FILT-01, AC 1)
-Proof: `mvn -B -q test -Dtest=AtaqueSpecificationTest#combinaMultiplosFiltrosSobreAtivos`
+Proof: `mvn -B -q test -Dtest=AtaqueSpecificationTest#combinaMultiplosFiltrosSobreAtivos,AtaqueControllerTest#combinaTodosOsDezFiltrosViaHttp`
 
 **C11** - Intervalo de filtro inválido (`dataInicio > dataFim` ou `scoreMin > scoreMax`) retorna HTTP `400` localizado (FILT-01, AC 2; ERR-01, AC 2)
 Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#retorna400ParaIntervaloDeFiltroInvalido`
@@ -474,10 +474,10 @@ Proof: `mvn -B -q test -Dtest=SecurityConfigTest#aplicaAutorizacaoPorPapelUserEA
 Proof: `mvn -B -q test -Dtest=GlobalExceptionHandlerTest#trataErroBanco503EInesperado500SemStackTrace`
 
 **C17** - Entidade com `deleted_at` anulável e `HashAtaque` preservam compatibilidade total com `ataque_cibernetico` do Projeto 1 (INT-01, AC 5)
-Proof: `mvn -B -q test -Dtest=HashAtaqueTest#geraMesmoHashDoProjeto1`
+Proof: `mvn -B -q test -Dtest=HashAtaqueTest#geraMesmoHashDoProjeto1,AtaqueCiberneticoTest#temVinteEOitoAtributosComTextEDeletedAtAnulavel`
 
 **C18** - Quando `ataque_cibernetico` está ausente ou com `0` registros físicos, `GET /api/ataques`, `GET /api/ataques/estatisticas` e `POST /api/relatorios` retornam HTTP `500` esclarecendo que a primeira etapa não foi realizada (INT-01, AC 6)
-Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#retorna500QuandoPrimeiraEtapaNaoRealizada`
+Proof: `mvn -B -q test -Dtest=AtaqueControllerTest#retorna500QuandoPrimeiraEtapaNaoRealizada,RelatorioControllerTest#retorna500QuandoPrimeiraEtapaNaoRealizada,AtaqueServiceTest#lancaPrimeiraEtapaNaoRealizadaQuandoTabelaVaziaOuInexistente`
 
 **C19** - `POST /api/relatorios` agenda `CompletableFuture` e retorna HTTP `202` com `jobId`, enquanto `GET /api/relatorios/{jobId}` devolve `CONCLUIDO` e payload filtrado (REL-01, AC 1; REL-01, AC 2)
 Proof: `mvn -B -q test -Dtest=RelatorioControllerTest#geraEConsultaRelatorioAssincrono`
@@ -486,7 +486,7 @@ Proof: `mvn -B -q test -Dtest=RelatorioControllerTest#geraEConsultaRelatorioAssi
 Proof: `mvn -B -q test -Dtest=RelatorioServiceTest#registraEstadoErroQuandoProcessamentoFalha`
 
 **C21** - `Accept-Language` / `?lang=` alterna mensagens entre `pt-BR` e `en` via `MessageSource` (I18N-01, AC 4)
-Proof: `mvn -B -q test -Dtest=I18nConfigTest#resolveMensagensEmPtBrEEn`
+Proof: `mvn -B -q test -Dtest=I18nConfigTest#resolveMensagensEmPtBrEEn,I18nConfigTest#resolveLocalePorQueryParamLangOuAcceptLanguage`
 
 **C22** - `GET /index.html` entrega página Web `HTML`+`JS` com os controles da API e `/v3/api-docs` expõe OpenAPI 3 com `basicAuth` (WEB-01, AC 5; DOC-01, AC 6)
 Proof: `mvn -B -q test -Dtest=WebPageTest,OpenApiConfigTest`
@@ -499,5 +499,5 @@ Proof: `mvn -B -q clean package && grep -q "cyberinsight-data-engine" README.md 
 ## Handoff
 
 **Settled mid-build:** Spec aprovada em `2026-12-07` (`"1. Sim; 2. Sim; 3. Sim"`); `design.md` e `tasks.md` aprovados (`"1 Sim. Inicar em linha"`); ajuste de `**Build**:` para `mvn -B -q test-compile` aprovado pelo usuário (`"1"`) mantendo `mvn -B -q clean package` em `C23` e no gate `Build` após `T2`.
-**Dispatched:** none
+**Dispatched:** verifier at ce52d5b (returned)
 **Walked:** none

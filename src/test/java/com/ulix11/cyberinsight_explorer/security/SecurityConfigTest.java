@@ -21,6 +21,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -31,6 +33,9 @@ class SecurityConfigTest {
 
     @Autowired
     private AtaqueCiberneticoRepository repository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private Long idAtivo;
 
@@ -104,7 +109,24 @@ class SecurityConfigTest {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.status").value(403));
 
+        mockMvc.perform(get("/api/ataques")
+                        .header("Authorization", basic("user", "user123")))
+                .andExpect(status().isOk());
+
         mockMvc.perform(get("/api/ataques/estatisticas")
+                        .header("Authorization", basic("user", "user123")))
+                .andExpect(status().isOk());
+
+        MvcResult agendamento = mockMvc.perform(post("/api/relatorios")
+                        .header("Authorization", basic("user", "user123")))
+                .andExpect(status().isAccepted())
+                .andReturn();
+
+        String jobId = objectMapper.readTree(agendamento.getResponse().getContentAsString())
+                .get("jobId")
+                .asText();
+
+        mockMvc.perform(get("/api/relatorios/{jobId}", jobId)
                         .header("Authorization", basic("user", "user123")))
                 .andExpect(status().isOk());
 
@@ -123,6 +145,17 @@ class SecurityConfigTest {
         mockMvc.perform(delete("/api/ataques/{id}", idAtivo)
                         .header("Authorization", basic("admin", "admin123")))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void adminCriaAtaqueComHashSha256Compativel() throws Exception {
+        mockMvc.perform(post("/api/ataques")
+                        .header("Authorization", basic("admin", "admin123"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payloadJson("10.0.0.50")))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", containsString("/api/ataques/")))
+                .andExpect(jsonPath("$.hash").value("0d920cdbda227ba959a6dcc7e9065d868c32a5d56b5b0e0b3207142b733513b8"));
     }
 
     @Test
